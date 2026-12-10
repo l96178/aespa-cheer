@@ -443,3 +443,95 @@
   ];
   window.AESPA_SOURCE = { namu: NAMU };
 })();
+
+/* ============================================================
+ * 2026-12-11 更新：歌單改成 SYNK : COMPLæXITY 巡演歌單（2026/8 首爾、台北場，26 首）
+ * 歌單來源：setlist.fm（首爾 8/7–8）、KpopLoom（台北 8/11）
+ * 新歌的應援內容只取自 나무위키（aespa/응원법 與各專輯頁）。找不到官方應援法的歌：events 留空、noOfficial = true
+ * 同步的三首（Supernova、Next Level、Whiplash）資料不改。
+ * ============================================================ */
+(function () {
+  var list = window.AESPA_SONGS;
+  function C(cue, text, roma, zh) { return { type: "call", cue: cue, text: text, roma: roma || "", zh: zh || "" }; }
+  function S(cue, text, roma, zh) { return { type: "sing", cue: cue, text: text, roma: roma || "", zh: zh || "" }; }
+  function byKey(k) { return list.filter(function (s) { return s.key === k; })[0]; }
+  function V(id, kind, label) { return { id: id, kind: kind, label: label, offsets: null }; }
+  var NONE = "나무위키（aespa/응원법 與專輯頁）沒有這首的應援法整理，所以標為「無官方應援」，不放任何應援字。";
+
+  var thirsty = [
+    C("開頭「Yeah Yeah」之後", "카리나 지-젤 윈-터 닝-닝", "karina ji-jel win-teo ning-ning", "卡里那 奇～傑爾 溫～特 寧～寧"),
+    S("「맑게 개다 흐려도」之後", "Ah-Ah", "", "啊啊"),
+    S("「웃는 너는」之後", "Ah-Ah", "", "啊啊"),
+    S("副歌「너는 닿을수록」之後", "Thirsty", "", "色斯踢"),
+    S("「분명 가득한데」之後", "Thirsty", "", "色斯踢"),
+    S("副歌", "Sip sip sipping all night / 더 Deep deep deep in all night", "", "希普 希普 希品 歐 奈特／德 滴普 滴普 滴普 因 歐 奈特"),
+    S("「부푼 맘이 난 가끔」「미울 만큼」之後", "Ah-Ah … Ah-Ah", "", "啊啊 … 啊啊"),
+    S("橋段「조급한 생각은 No No …」之後", "Sip sip sip sip … Sip sip sip", "", "希普 希普 希普 希普 … 希普 希普 希普"),
+    S("「괜한 투정처럼」「아니 사실인 걸」之後", "Thirsty … Thirsty", "", "色斯踢 … 色斯踢"),
+    S("副歌（重複）", "Sip sip sipping all night / 더 Deep deep deep in all night", "", "希普 希普 希品 歐 奈特／德 滴普 滴普 滴普 因 歐 奈特"),
+    S("最後「Woah」之後（兩次）", "(I'll make you) … (I'll make you)", "", "（愛歐 妹克 由）×2")
+  ];
+  var newSongs = [
+    { key: "thirsty", title: "Thirsty", tag: "《MY WORLD》收錄曲", mode: "manual",
+      videos: [V("K8P_p4j9T38", "audio", "官方音源影片")],
+      note: "나무위키（aespa/응원법）Thirsty 段落裡標粗體的部分就是要喊／唱的字；開頭的成員名字順序是 카리나 → 지젤 → 윈터 → 닝닝。", events: thirsty },
+    { key: "switchblade", title: "Switchblade", tag: "《LEMONADE》收錄曲（Feat. Ty Dolla $ign）", mode: "manual", noOfficial: true,
+      videos: [V("xcFbyuzd9S8", "mv", "官方 MV")], missing: NONE, events: [] },
+    { key: "countonme", title: "Count on Me", tag: "《Rich Man》收錄曲", mode: "manual", noOfficial: true,
+      videos: [V("VI2Juh18UbM", "audio", "官方音源影片")], missing: NONE, events: [] },
+    { key: "canthelpmyself", title: "Can't Help Myself", tag: "《LEMONADE》收錄曲", mode: "manual", noOfficial: true,
+      videos: [V("1ER0gJmSxLQ", "audio", "官方音源影片")], missing: NONE, events: [] },
+    { key: "angel48", title: "Angel #48", tag: "《Rich Man》收錄曲", mode: "manual", noOfficial: true,
+      videos: [V("3DKIs5xvoCY", "audio", "官方音源影片")], missing: NONE, events: [] },
+    { key: "camouflage", title: "Camouflage", tag: "《LEMONADE》收錄曲", mode: "manual", noOfficial: true,
+      videos: [V("u264LyqnXm4", "audio", "官方音源影片")], missing: NONE, events: [] },
+    { key: "lollipop", title: "Lollipop", tag: "《SYNK : aeXIS LINE》2026 特別數位單曲", unit: "GISELLE & NINGNING", mode: "manual", noOfficial: true,
+      videos: [V("ExJ48uxLyu4", "audio", "官方音源影片")], missing: NONE, events: [] },
+    { key: "16bit", title: "16 Bit", tag: "《SYNK : COMPLæXITY》特別數位單曲", unit: "KARINA solo", mode: "manual", noOfficial: true,
+      videos: [V("MD36f_hPXHc", "audio", "官方音源影片")], missing: NONE, events: [] },
+    { key: "saddleup", title: "SADDLE UP", tag: "《SYNK : COMPLæXITY》特別數位單曲", unit: "WINTER solo", mode: "manual", noOfficial: true,
+      videos: [V("qCOvn2GVn6g", "audio", "官方音源影片")], missing: NONE, events: [] },
+    { key: "byeb4hello", title: "BYEB4HELLO", tag: "《SYNK : COMPLæXITY》特別數位單曲", unit: "GISELLE solo", mode: "manual", noOfficial: true,
+      videos: [V("DGKwuLXY3jc", "audio", "官方音源影片")], missing: NONE, events: [] },
+    { key: "gottaletyougo", title: "I Love You But I Gotta Let You Go", tag: "《SYNK : COMPLæXITY》特別數位單曲", unit: "NINGNING solo", mode: "manual", noOfficial: true,
+      videos: [V("If1HVSSs4Ts", "audio", "官方音源影片")], missing: NONE, events: [] },
+    { key: "serenade", title: "Serenade", tag: "《SYNK : aeXIS LINE》2026 特別數位單曲", unit: "KARINA & WINTER", mode: "manual", noOfficial: true,
+      videos: [V("R30DHQSos8I", "audio", "官方音源影片")], missing: NONE, events: [] },
+    { key: "bite", title: "Bite", tag: "《LEMONADE》收錄曲", mode: "manual", noOfficial: true,
+      videos: [V("vN4i0sXT2bE", "audio", "官方音源影片")], missing: NONE, events: [] },
+    { key: "shakin", title: "SHAKIN'", tag: "《LEMONADE》收錄曲", mode: "manual", noOfficial: true,
+      videos: [V("z_6467q0lMg", "audio", "官方音源影片")], missing: NONE, events: [] },
+    { key: "yeppiyeppi", title: "YEPPI YEPPI", tag: "《Savage》收錄曲", mode: "manual", noOfficial: true,
+      videos: [V("syYqQoE5Rbo", "audio", "官方音源影片")], missing: NONE, events: [] },
+    { key: "myplan", title: "My Plan", tag: "《LEMONADE》收錄曲", mode: "manual", noOfficial: true,
+      videos: [V("ZCT3RdJdcIc", "audio", "官方音源影片")], missing: NONE, events: [] },
+    { key: "tilwedie", title: "'Til We Die", tag: "《LEMONADE》收錄曲", mode: "manual", noOfficial: true,
+      videos: [V("1nyc8m12ubc", "audio", "官方音源影片")], missing: NONE, events: [] }
+  ];
+  newSongs.forEach(function (s) { list.push(s); });
+
+  // 巡演歌單（依順序）
+  var SETLIST = ["lemonade", "switchblade", "whiplash", "blackmamba", "wda", "countonme", "thirsty", "canthelpmyself",
+    "angel48", "camouflage", "kissntell", "lollipop", "16bit", "saddleup", "byeb4hello", "gottaletyougo", "serenade",
+    "armageddon", "bite", "drama", "nextlevel", "shakin", "supernova", "yeppiyeppi", "myplan", "tilwedie"];
+  var ordered = [];
+  SETLIST.forEach(function (k, i) {
+    var s = byKey(k);
+    s.section = i >= 23 ? "encore" : "main";
+    s.setNo = i + 1;
+    ordered.push(s);
+  });
+  list.forEach(function (s) {
+    if (SETLIST.indexOf(s.key) < 0) { s.section = "other"; ordered.push(s); }
+  });
+  // 舊的「2026 東京巨蛋有唱／可能唱」預測標籤不再適用，改成專輯名稱（同步的三首不改）
+  byKey("lemonade").tag = "正規 2 輯《LEMONADE》主打";
+  byKey("blackmamba").tag = "數位單曲《Black Mamba》";
+  byKey("wda").tag = "《LEMONADE》先行數位單曲";
+  byKey("kissntell").tag = "日本迷你 1 輯《KISS N TELL》";
+  byKey("armageddon").tag = "正規 1 輯《Armageddon》";
+  byKey("drama").tag = "迷你 4 輯《Drama》";
+  var dw = byKey("dirtywork");
+  dw.note = "Dirty Work 只以舞者橋段（Dancers interlude，和 Dark Arts 串在一起）出現在現場，不是成員在台上唱。" + (dw.note ? " " + dw.note : "");
+  window.AESPA_SONGS = ordered;
+})();
