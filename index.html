@@ -250,7 +250,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 </head>
 <body>
 <div id="app"></div>
-<script src="songs.js?v=202612111316"></script>
+<script src="songs.js?v=202612111319"></script>
 <script>
 (function(){
 "use strict";
@@ -556,18 +556,17 @@ function renderScore(){
   var h = '<div class="slegend" aria-label="怎麼看">'
     + '<span><i class="pk"></i>🗣️ 只有粉絲喊（成員不唱）</span>'
     + '<span><i class="pp"></i>🎤 跟成員一起唱</span>'
-    + '<span><i class="yl"></i>🔁 這段再喊一次</span>'
     + '</div><h3 class="stitle">應援譜<span>'+(s?'播放時會自動捲到目前這一句 · 點一句可以跳到那裡':'用「上一句／下一句」移動，也可以自己捲動')+'</span></h3>'
     + '<ol class="slist" id="slist">';
   cur.score.forEach(function(b,i){
     if (b.sec != null) h += '<li class="sdiv" aria-hidden="true">'+(b.sec?'<span>'+esc(b.sec)+'</span>':'')+'</li>';
-    var cls = b.type + (b.rep ? " rep" : "");
+    var cls = b.type;
     h += '<li class="sb '+cls+'" data-b="'+i+'"><button type="button" data-b="'+i+'">'
       + '<span class="scue">'+esc(b.cue)+(s && b.t!=null ? '<small>'+fmt(b.t)+'</small>' : '')+'</span>'
       + '<span class="stext">'+esc(b.text)+'</span>'
       + (showRoma(b) ? '<span class="sroma'+(prefs.roma?'':' hidden')+'">'+esc(b.roma)+'</span>' : '')
       + (b.zh ? '<span class="szh'+(prefs.zh?'':' hidden')+'">'+esc(b.zh)+'</span>' : '')
-      + '<span class="stags"><span class="stag ty">'+TYPE[b.type]+'</span>'+(b.rep?'<span class="stag rp">🔁 再一次</span>':'')+'</span>'
+      + '<span class="stags"><span class="stag ty">'+TYPE[b.type]+'</span>'+'</span>'
       + '</button></li>';
   });
   h += '</ol><button type="button" class="backnow hidden" id="backnow">↓ 回到目前位置</button>';
