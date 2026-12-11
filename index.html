@@ -97,6 +97,14 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .video{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;margin-top:12px;border:1px solid var(--line)}
 .video iframe,.video #yt{position:absolute;inset:0;width:100%;height:100%}
 .wrap.songpage{max-width:932px}
+.songnav{display:grid;grid-template-columns:1fr;gap:10px;margin:22px 0 4px}
+.songnav.two{grid-template-columns:1fr 1fr}
+.songnav a{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:60px;padding:10px 16px;border-radius:16px;background:var(--bg2);border:1px solid var(--line);text-decoration:none;color:inherit;min-width:0}
+.songnav a.next{text-align:right;align-items:flex-end;background:var(--holo);color:#120f24;border:0}
+.songnav a small{font-size:12px;opacity:.8;font-weight:700}
+.songnav a b{font-size:17px;font-weight:800;line-height:1.25;overflow-wrap:anywhere}
+.songnav a:active{transform:scale(.98)}
+@media (max-width:380px){.songnav.two{grid-template-columns:1fr}}
 .video{width:100%}
 .vmask{position:absolute;inset:0;z-index:2;background:transparent;cursor:pointer;display:none}
 .vmask.on{display:block}
@@ -242,7 +250,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 </head>
 <body>
 <div id="app"></div>
-<script src="songs.js?v=202612111253"></script>
+<script src="songs.js?v=202612111308"></script>
 <script>
 (function(){
 "use strict";
@@ -313,10 +321,37 @@ function renderHome(){
   h += '</div></details>'
     + '<div class="foot">應援內容整理自 <a href="'+window.AESPA_SOURCE.namu+'" target="_blank" rel="noopener">나무위키「aespa/응원법」</a>（CC BY-NC-SA 2.0 KR），中文空耳與拼音只是念法參考。影片皆為 aespa／SMTOWN 官方 YouTube 嵌入播放。官方公告只允許喊指定的部分，沒列出的字不要自己加；巨蛋內禁止錄音錄影。</div></div>';
   app.innerHTML = h;
-  app.querySelectorAll(".song").forEach(function(b){ b.onclick = function(){ location.hash = "#/" + b.getAttribute("data-k"); }; });
+  app.querySelectorAll(".song").forEach(function(b){ b.onclick = function(){
+    var k = b.getAttribute("data-k");
+    homeScroll = { y: window.scrollY, key: k };
+    location.hash = "#/" + k;
+  }; });
   var det = app.querySelector("details.other");
   det.addEventListener("toggle", function(){ lsSet("otherOpen", det.open); });
-  window.scrollTo(0,0);
+  restoreHomeScroll();
+}
+
+/* ---------- 回到歌單時還原捲動位置 ---------- */
+var homeScroll = null;   // {y, key}
+try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch(e){}
+function restoreHomeScroll(){
+  var hs = homeScroll;
+  if (!hs) { window.scrollTo(0,0); return; }
+  var apply = function(){
+    window.scrollTo(0, hs.y);
+    var card = document.querySelector('.song[data-k="'+hs.key+'"]');
+    if (card && card.closest("details") && !card.closest("details").open) card.closest("details").open = true;
+    if (card){
+      var r = card.getBoundingClientRect();
+      var topMin = 64; // 頂部標題列
+      if (r.top < topMin || r.bottom > window.innerHeight){
+        card.scrollIntoView({ block: "center" });
+      }
+    }
+  };
+  apply();
+  requestAnimationFrame(apply);
+  setTimeout(apply, 60);
 }
 
 /* ---------- 練習頁 ---------- */
@@ -346,6 +381,7 @@ function renderSong(key){
   stopPlayer();
   document.title = song.title + "｜aespa 應援練習";
   cur = { song: song, events: filtered(song), idx: 0, video: videoFor(song), nudge: 0 };
+  lastSongKey = song.key;
   cur.nudge = lsGet(nudgeKey(), 0);
   var h = '<div class="bar"><button class="back" id="back">‹ 歌單</button><h2>'+esc(song.title)+(song.unit?'<span class="unit">'+esc(song.unit)+'</span>':'')+'</h2><span class="sp"></span></div>'
     + '<div class="wrap songpage">'
@@ -388,11 +424,21 @@ function renderSong(key){
     + (song.missing ? '<div class="warn">'+esc(song.missing)+'</div>' : '')
     + '<div class="all"><h3>整首應援（點一下跳到那一句）</h3><ol id="all"></ol></div>'
     + '<div class="score-box" id="score"></div>'
+    + songNavHtml(song)
     + '<div class="foot">來源：<a href="'+window.AESPA_SOURCE.namu+'" target="_blank" rel="noopener">나무위키「aespa/응원법」</a>。空耳與拼音只供參考，節奏準比發音準重要。</div>'
     + '</div>';
   app.innerHTML = h;
   window.scrollTo(0,0);
-  document.getElementById("back").onclick = function(){ location.hash = ""; };
+  document.getElementById("back").onclick = function(){
+    // 從歌單點進來的：用 history.back()，和瀏覽器上一頁一樣，不會多一筆紀錄
+    if (cameFromHome) { cameFromHome = false; history.back(); }
+    else { history.replaceState(null, "", location.pathname + location.search); route(); }
+  };
+  app.querySelectorAll(".songnav a").forEach(function(a){ a.onclick = function(e){
+    e.preventDefault();
+    // 上一首／下一首：取代目前這一筆，按上一頁仍然回到歌單
+    history.replaceState(history.state, "", "#/" + a.getAttribute("data-k")); route();
+  }; });
   bindPctl();
   app.querySelectorAll(".vsel button").forEach(function(b){ b.onclick = function(){
     var v = song.videos.filter(function(x){return x.id===b.getAttribute("data-v");})[0];
@@ -898,10 +944,39 @@ function stopPlayer(){
   if (uiTimer){ clearInterval(uiTimer); uiTimer = null; }
 }
 
+function songSequence(song){
+  if (song.section==="other") return SONGS.filter(function(s){ return s.section==="other"; });
+  return SONGS.filter(function(s){ return s.section==="main" || s.section==="encore"; });
+}
+function songNavHtml(song){
+  var seq = songSequence(song);
+  var i = seq.indexOf(song);
+  if (i < 0) return "";
+  var prev = i > 0 ? seq[i-1] : null, next = i < seq.length-1 ? seq[i+1] : null;
+  if (!prev && !next) return "";
+  var h = '<nav class="songnav'+(prev && next ? ' two' : '')+'" aria-label="上一首／下一首">';
+  if (prev) h += '<a href="#/'+prev.key+'" data-k="'+prev.key+'" class="prev"><small>‹ 上一首：</small><b>'+esc(prev.title)+'</b></a>';
+  if (next) h += '<a href="#/'+next.key+'" data-k="'+next.key+'" class="next"><small>下一首：</small><b>'+esc(next.title)+' ›</b></a>';
+  return h + '</nav>';
+}
+
 /* ---------- 路由 ---------- */
+var cameFromHome = false;
+var lastRouteSong = false;
+var homeShown = false;
+var lastSongKey = null;
 function route(){
   var m = location.hash.match(/^#\/([\w-]+)/);
-  if (m) renderSong(m[1]); else renderHome();
+  if (m) {
+    if (!lastRouteSong && homeShown) cameFromHome = true;   // 從歌單點進來的
+    lastRouteSong = true;
+    renderSong(m[1]);
+  } else {
+    if (lastRouteSong && lastSongKey) homeScroll = { y: homeScroll ? homeScroll.y : 0, key: lastSongKey };
+    lastRouteSong = false;
+    homeShown = true;
+    renderHome();
+  }
 }
 window.addEventListener("hashchange", route);
 if (qs.get("song") && !location.hash) location.hash = "#/" + qs.get("song");
