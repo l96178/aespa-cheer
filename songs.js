@@ -5,7 +5,7 @@
  * type: call = 應援（自己喊）, sing = 跟唱（和成員一起唱）, cheer = 歡呼（不用念字）
  */
 (function () {
-  var ESPA = { text: "에스파", roma: "eseupa", zh: "誒斯怕" };
+  var ESPA = { text: "에스파", roma: "aespa", zh: "誒斯怕" };
   function C(cue, text, roma, zh, t) { return { type: "call", cue: cue, text: text, roma: roma || "", zh: zh || "", t: t }; }
   function S(cue, text, roma, zh, t) { return { type: "sing", cue: cue, text: text, roma: roma || "", zh: zh || "", t: t }; }
   function H(cue, t) { return { type: "cheer", cue: cue, text: "（歡呼）", roma: "", zh: "大聲尖叫歡呼，不用念字", t: t }; }
@@ -161,7 +161,7 @@
 
   var DW = ["Dirty Work", "", "德提 沃克"];
   var dirtyWork = [
-    C("開場，第一句歌詞之前", "1! 2! 3! 4! 카리나! 지젤! 윈터! 닝닝! 에스파! Dirty Work!", "1 2 3 4 · karina! jijel! winteo! ningning! eseupa! dirty work!", "1、2、3、4！卡里那！奇傑爾！溫特！寧寧！誒斯怕！德提沃克！"),
+    C("開場，第一句歌詞之前", "1! 2! 3! 4! 카리나! 지젤! 윈터! 닝닝! 에스파! Dirty Work!", "1 2 3 4 · karina! jijel! winteo! ningning! aespa! dirty work!", "1、2、3、4！卡里那！奇傑爾！溫特！寧寧！誒斯怕！德提沃克！"),
     S("「if you like me,」之後", "like me", "", "賴克 密"),
     S("「wanna play nicely,」之後", "nicely", "", "奈斯利"),
     S("「Open your eyes, come and」之後", "Bite me", "", "拜特 密"),
@@ -227,7 +227,7 @@
 
   var LEMON = ["I'll make it LEMONADE", "", "艾歐 妹克依特 檸檬內德"];
   var lemonade = [
-    C("開場，第一句歌詞之前", "1! 2! 3! 4! 5! 에스파! LEMONADE!", "1 2 3 4 5 · eseupa! lemonade!", "1、2、3、4、5！誒斯怕！檸檬內德！"),
+    C("開場，第一句歌詞之前", "1! 2! 3! 4! 5! 에스파! LEMONADE!", "1 2 3 4 5 · aespa! lemonade!", "1、2、3、4、5！誒斯怕！檸檬內德！"),
     S("副歌每句結尾", LEMON[0], LEMON[1], LEMON[2]),
     S("第一段", "Way too loud 깨어나 … that's all mine … I don't care", "… kkaeeona …", "威 兔 勞德 給喔那 … 嘚次 歐 麥因 … 艾 冬特 凱爾"),
     E("「I can take whatever put it all over my body 그게 Fashion」之後"),
@@ -259,7 +259,7 @@
 
   var DEE = ["Dee da da dee / Dee da da dee ra / Dee da da dee", "", "滴 搭搭 滴／滴 搭搭 滴 啦／滴 搭搭 滴"];
   var kissNTell = [
-    C("開場，第一句歌詞之前", "aespa! KISS N TELL!", "eseupa! kiss n tell!", "誒斯怕！Kiss 恩 跌兒！"),
+    C("開場，第一句歌詞之前", "aespa! KISS N TELL!", "aespa! kiss n tell!", "誒斯怕！Kiss 恩 跌兒！"),
     S("副歌", "Girls talk … Spicy … Hush hush", "", "格爾斯 拖克 … 斯拜西 … 哈許 哈許"),
     S("「ねえ ほら Kiss n tell」之後（兩次）", DEE[0], DEE[1], DEE[2]),
     S("「Mhm Don't forget」之後", "味方だから", "mikata dakara", "咪卡塔 搭卡拉"),
@@ -269,7 +269,7 @@
     S("最後副歌", "Girls talk … Spicy … Hush hush … " + DEE[0], "", "格爾斯 拖克 … 滴 搭搭 滴"),
     C("最後一句「I wanna kiss n tell」之前，先歡呼", "（歡呼）KISS N TELL!", "kiss n tell!", "尖叫後喊：Kiss 恩 跌兒！"),
     C("接著，一個音節一喊", "KI! SS! N! TELL!", "", "Ki！S！恩！跌兒！"),
-    C("再接著", "aespa!", "eseupa!", "誒斯怕！")
+    C("再接著", "aespa!", "aespa!", "誒斯怕！")
   ];
 
   var girls = [
@@ -286,7 +286,7 @@
     C("副歌（重複）「피어나」之後", "피어나", "pieona", "匹喔那"),
     C("副歌（重複）「Together」之後", "Together", "", "兔給德"),
     E("「With my friends」之後"),
-    C("「nævis on the REAL MY WORLD」之後、「Hold up!」之前", "에스파! 카리나! 지-젤! 윈-터! 닝-닝! 마-이! 에스파!", "eseupa! karina! ji-jel! win-teo! ning-ning! ma-i! eseupa!", "誒斯怕！卡里那！奇～傑爾！溫～特！寧～寧！MY！誒斯怕！"),
+    C("「nævis on the REAL MY WORLD」之後、「Hold up!」之前", "에스파! 카리나! 지-젤! 윈-터! 닝-닝! 마-이! 에스파!", "aespa! karina! ji-jel! win-teo! ning-ning! ma-i! aespa!", "誒斯怕！卡里那！奇～傑爾！溫～特！寧～寧！MY！誒斯怕！"),
     C("「Hold up!」之後", "카리나! 지-젤! 윈-터! 닝-닝!", "karina! ji-jel! win-teo! ning-ning!", "卡里那！奇～傑爾！溫～特！寧～寧！"),
     S("最後副歌括號裡", "Bow down … My skill … Say wow … Get loud … My sound … Upgrade", "", "包 黨 … 麥 斯奇兒 … 誰 哇"),
     C("最後副歌「피어나」之後", "피어나", "pieona", "匹喔那"),
@@ -364,7 +364,7 @@
 
   var blackMamba = [
     S("開場", "1 2 3", "", "萬 兔 樹"),
-    C("開場「1 2 3, Hey」之後", "에스파! 카리나! 지젤! 윈터! 닝닝! 에스파! 블! 랙! 맘! 바!", "eseupa! karina! jijel! winteo! ningning! eseupa! beul! raek! mam! ba!", "誒斯怕！卡里那！奇傑爾！溫特！寧寧！誒斯怕！布！雷克！嗎姆！吧！"),
+    C("開場「1 2 3, Hey」之後", "에스파! 카리나! 지젤! 윈터! 닝닝! 에스파! 블! 랙! 맘! 바!", "aespa! karina! jijel! winteo! ningning! aespa! beul! raek! mam! ba!", "誒斯怕！卡里那！奇傑爾！溫特！寧寧！誒斯怕！布！雷克！嗎姆！吧！"),
     E("「끊임없이 말을 걸어주는 나의 에스파」之後"),
     C("「You're in the FLAT」之後", "FLAT", "", "弗拉特"),
     S("「널 유혹해 삼킨 건」之後", "Black Mamba", "", "布萊克 曼巴"),
