@@ -87,7 +87,7 @@
     E("「What's the name? Black Mamba」後的「Woo-wee-woo-wee」之後", 174.4),
     S("「결국 난 문을」之後", "열어", "yeoreo", "喲囉", 176.5),
     E("「그 빛은 네겐 Fire (Too hot too hot)」後的「Woo-wee-woo-wee」之後", 183.2),
-    S("「난 궁금해 미치」之後", "겠어", "getseo", "給搜", 185.4),
+    S("「난 궁금해 미치」之後", "겠어", "gesseo", "給搜", 185.4),
     S("副歌「저 너머의 문을 열어」之後", NL[0], NL[1], NL[2], 193.9),
     S("「널 결국엔 내가 부셔」之後", NL[0], NL[1], NL[2], 198.9),
     S("「Next Level」之後一起唱", JEKKYEORA[0], JEKKYEORA[1], JEKKYEORA[2], 204.9),
@@ -225,7 +225,7 @@
     C("最後第二個「Ya」之後", "Drama", "", "德拉嗎")
   ];
 
-  var LEMON = ["I'll make it LEMONADE", "", "艾欧 妹克依特 檸檬內德"];
+  var LEMON = ["I'll make it LEMONADE", "", "艾歐 妹克依特 檸檬內德"];
   var lemonade = [
     C("開場，第一句歌詞之前", "1! 2! 3! 4! 5! 에스파! LEMONADE!", "1 2 3 4 5 · eseupa! lemonade!", "1、2、3、4、5！誒斯怕！檸檬內德！"),
     S("副歌每句結尾", LEMON[0], LEMON[1], LEMON[2]),
@@ -383,61 +383,61 @@
   function V(id, kind, label, offsets) { return { id: id, kind: kind, label: label, offsets: offsets || null }; }
 
   window.AESPA_SONGS = [
-    { key: "armageddon", title: "Armageddon", tag: "2026 東京巨蛋開場曲", mode: "manual",
+    { key: "armageddon", title: "Armageddon", tag: "正規 1 輯《Armageddon》", mode: "manual",
       videos: [V("b1OeeTxeRD8", "guide", "官方應援法影片"), V("nFYwcndNuOY", "mv", "官方 MV")],
       note: "最後一輪副歌＝橋段「Throw it back」之後那一輪。", events: armageddon },
-    { key: "supernova", title: "Supernova", tag: "2026 東京巨蛋有唱", mode: "sync",
+    { key: "supernova", title: "Supernova", tag: "正規 1 輯《Armageddon》", mode: "sync",
       videos: [
         V("t91MGUDoxYg", "guide", "官方應援法影片（同步）", [[0, 202.3], [123.8, 200.3]]),
         V("phuiiNCxRMg", "mv", "官方 MV（同步）", [[0, 0]])
       ],
       syncNote: "時間點以官方 MV（phuiiNCxRMg）為準；官方應援法影片前面約 3 分 20 秒是成員講解，歌曲從約 3:22 開始。",
       note: "尾段舞蹈 break（사건은 다가와 Ah Oh Ay 那一大段）全場一起唱。", events: supernova },
-    { key: "whiplash", title: "Whiplash", tag: "2026 東京巨蛋有唱", mode: "sync",
+    { key: "whiplash", title: "Whiplash", tag: "迷你 5 輯《Whiplash》", mode: "sync",
       videos: [
         V("j5mggJGm7PY", "guide", "官方應援法影片（同步）", [[0, 89.51]]),
         V("jWQx2f-CErU", "mv", "官方 MV（同步）", [[0, 0]])
       ],
       syncNote: "時間點以官方 MV（jWQx2f-CErU）為準；官方應援法影片的歌曲從約 1:30 開始。",
       note: "每輪副歌回喊位置一樣，只有最後一輪把 Think fast 換成 Move fast。", events: whiplash },
-    { key: "nextlevel", title: "Next Level", tag: "2026 東京巨蛋有唱", mode: "sync",
+    { key: "nextlevel", title: "Next Level", tag: "數位單曲《Next Level》", mode: "sync",
       videos: [
         V("B9Is5RIpeuI", "guide", "官方應援法影片（同步）", [[0, 28.1]]),
         V("4TWR90KJl84", "mv", "官方 MV（同步）", [[0, 0]])
       ],
       syncNote: "時間點以官方 MV（4TWR90KJl84）為準；官方應援法影片的歌曲從約 0:28 開始。",
       note: "開頭喊名字的順序：카리나 → 지젤 → 윈터 → 닝닝 → 넥스트 → 레벨。", events: nextLevel },
-    { key: "dirtywork", title: "Dirty Work", tag: "2026 東京巨蛋有唱", mode: "manual",
+    { key: "dirtywork", title: "Dirty Work", tag: "單曲 1 輯《Dirty Work》", mode: "manual",
       videos: [V("M2WTUoy4y6E", "mv", "官方 MV")],
       note: "YouTube 上沒找到 aespa／SM 官方的應援法影片，先放官方 MV。開頭「1 2 3 4」要用哪種語言念，來源沒有寫。", events: dirtyWork },
-    { key: "richman", title: "Rich Man", tag: "2026 東京巨蛋有唱，節奏最難", mode: "manual",
+    { key: "richman", title: "Rich Man", tag: "迷你 6 輯《Rich Man》", mode: "manual",
       videos: [V("iQTkkjhBth0", "guide", "官方應援法影片"), V("5oQVTnq-UKk", "mv", "官方 MV")],
       note: "官方影片裡成員說「Imma carry myself」可以自由跟唱；「버릇、걸음、이름」那段節奏要很準。", events: richMan },
-    { key: "drama", title: "Drama", tag: "2026 東京巨蛋有唱（接在 Girls 後的合體版）", mode: "manual",
+    { key: "drama", title: "Drama", tag: "迷你 4 輯《Drama》", mode: "manual",
       videos: [V("ZPw641z4PYw", "guide", "官方應援法影片"), V("D8VEhcPeSlc", "mv", "官方 MV")],
       events: drama },
-    { key: "lemonade", title: "LEMONADE", tag: "2026 新專輯主打，很可能出現", mode: "manual",
+    { key: "lemonade", title: "LEMONADE", tag: "正規 2 輯《LEMONADE》主打", mode: "manual",
       videos: [V("4Te-Gq1gPqA", "guide", "官方應援法影片"), V("83C3TZ4Zm_o", "mv", "官方 MV")],
       events: lemonade },
-    { key: "wda", title: "WDA (Whole Different Animal)", tag: "2026 新專輯，很可能出現", mode: "manual",
+    { key: "wda", title: "WDA (Whole Different Animal)", tag: "《LEMONADE》先行數位單曲", mode: "manual",
       videos: [V("ubHipuUptEE", "guide", "官方應援法影片"), V("iTJSbJtS8MU", "mv", "官方 MV")],
       events: wda },
-    { key: "kissntell", title: "KISS N TELL", tag: "日本最新單曲，在日本很可能唱", mode: "manual",
+    { key: "kissntell", title: "KISS N TELL", tag: "日本迷你 1 輯《KISS N TELL》", mode: "manual",
       videos: [V("wbJtNN2Lcf8", "guide", "官方應援法影片"), V("inxzQt78lOk", "mv", "官方 MV")],
       note: "나무위키把團名寫成 aespa，念法同 에스파。", events: kissNTell },
-    { key: "girls", title: "Girls", tag: "去年和 Drama 合體版唱過，只會唱一部分", mode: "manual",
+    { key: "girls", title: "Girls", tag: "迷你 2 輯《Girls》", mode: "manual",
       videos: [V("6Bk5tol4BU4", "guide", "官方應援法影片"), V("dYRITmpFbJ4", "mv", "官方 MV")],
       note: "지-젤、윈-터、닝-닝 的「-」表示拉長。마-이＝MY（粉絲名）。", events: girls },
-    { key: "hotmess", title: "Hot Mess", tag: "日本出道單曲，日本場可能唱", mode: "manual",
+    { key: "hotmess", title: "Hot Mess", tag: "日本單曲 1 輯《Hot Mess》", mode: "manual",
       videos: [V("cHc5uHoZZkI", "guide", "官方應援法影片"), V("2iK3ccCsI6s", "mv", "官方 MV")],
       note: "括號（ ）裡的是나무위키標粗體、跟著一起唱的部分；[ ] 才是粉絲自己喊。", events: hotMess },
-    { key: "spicy", title: "Spicy", tag: "去年巨蛋沒唱，備用", mode: "manual",
+    { key: "spicy", title: "Spicy", tag: "迷你 3 輯《MY WORLD》", mode: "manual",
       videos: [V("oPY3AfGoyYQ", "guide", "官方應援法影片"), V("Os_heh8vPfs", "mv", "官方 MV")],
       events: spicy },
-    { key: "savage", title: "Savage", tag: "去年巨蛋沒唱，備用", mode: "manual",
+    { key: "savage", title: "Savage", tag: "迷你 1 輯《Savage》", mode: "manual",
       videos: [V("yWSnSq6TyTM", "guide", "官方應援法影片"), V("WPdWvnAAurg", "mv", "官方 MV")],
       events: savage },
-    { key: "blackmamba", title: "Black Mamba", tag: "去年巨蛋沒唱，備用", mode: "manual",
+    { key: "blackmamba", title: "Black Mamba", tag: "數位單曲《Black Mamba》", mode: "manual",
       videos: [V("ZeerrnuLi5E", "mv", "官方 MV")],
       note: "YouTube 上沒找到 aespa／SM 官方的應援法影片，先放官方 MV。", events: blackMamba }
   ];
@@ -524,13 +524,11 @@
   list.forEach(function (s) {
     if (SETLIST.indexOf(s.key) < 0) { s.section = "other"; ordered.push(s); }
   });
-  // 舊的「2026 東京巨蛋有唱／可能唱」預測標籤不再適用，改成專輯名稱（同步的三首不改）
-  byKey("lemonade").tag = "正規 2 輯《LEMONADE》主打";
-  byKey("blackmamba").tag = "數位單曲《Black Mamba》";
-  byKey("wda").tag = "《LEMONADE》先行數位單曲";
-  byKey("kissntell").tag = "日本迷你 1 輯《KISS N TELL》";
-  byKey("armageddon").tag = "正規 1 輯《Armageddon》";
-  byKey("drama").tag = "迷你 4 輯《Drama》";
+  // 花車曲（花車繞場）：#9、#10 第一次花車（檸檬水罐造型）；#24、#25 第二次花車（安可）
+  byKey("angel48").float = "第一次花車（檸檬水罐造型）";
+  byKey("camouflage").float = "第一次花車（檸檬水罐造型）";
+  byKey("yeppiyeppi").float = "第二次花車（安可）";
+  byKey("myplan").float = "第二次花車（安可）";
   var dw = byKey("dirtywork");
   dw.note = "Dirty Work 只以舞者橋段（Dancers interlude，和 Dark Arts 串在一起）出現在現場，不是成員在台上唱。" + (dw.note ? " " + dw.note : "");
   window.AESPA_SONGS = ordered;

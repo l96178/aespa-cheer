@@ -51,6 +51,11 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .song .t span{display:block;font-size:13px;color:var(--mut);margin-top:3px}
 .song.synced{border-color:rgba(115,240,255,.35)}
 .song.synced .n{background:var(--holo);color:#100e1f}
+.chip.float{background:rgba(255,190,92,.16);color:#ffcf7a;border:1px solid rgba(255,190,92,.45)}
+.floatnote{display:block;font-size:12px;color:#ffcf7a;margin-top:3px;opacity:.9}
+.floatbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;padding:10px 14px;border-radius:14px;background:rgba(255,190,92,.10);border:1px solid rgba(255,190,92,.38)}
+.floatbar .floatnote{display:inline;margin:0;font-size:14px;font-weight:700;opacity:1}
+.song .r{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
 .chip.none{background:rgba(255,211,110,.12);color:#e9c97a;border:1px solid rgba(255,211,110,.28)}
 .unit{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700;color:#d7d2ff;background:rgba(155,140,255,.2);vertical-align:2px}
 .sect{display:flex;align-items:center;gap:10px;margin:22px 2px 4px;font-size:14px;font-weight:800;color:var(--mut);letter-spacing:.5px}
@@ -174,14 +179,16 @@ function setLabel(s){
   if (s.section==="other") return "不在巡演歌單";
   return (s.section==="encore" ? "安可 " : "歌單 ") + s.setNo;
 }
+function floatBadge(){ return '<span class="chip float">🚗 花車曲</span>'; }
 function songButton(s){
   var sync = s.mode==="sync";
   var right = sync ? '<span class="chip sync">同步</span>'
     : s.noOfficial ? '<span class="chip none">無官方應援</span>'
     : '<span class="chip man">手動</span>';
+  right = '<span class="r">'+right+(s.float? floatBadge():'')+'</span>';
   return '<button class="song'+(sync?' synced':'')+'" data-k="'+s.key+'">'
     + '<span class="n">'+(s.setNo || "–")+'</span>'
-    + '<span class="t"><b>'+esc(s.title)+'</b>'+(s.unit?'<span><span class="unit" style="margin-left:0">'+esc(s.unit)+'</span></span>':'')+(s.section==="other"?'<span>不在巡演歌單</span>':'')+'</span>' 
+    + '<span class="t"><b>'+esc(s.title)+'</b>'+(s.unit?'<span><span class="unit" style="margin-left:0">'+esc(s.unit)+'</span></span>':'')+(s.section==="other"?'<span>不在巡演歌單</span>':'')+(s.float?'<span class="floatnote">'+esc(s.float)+'</span>':'')+'</span>' 
     + right + '</button>';
 }
 function renderHome(){
@@ -195,7 +202,7 @@ function renderHome(){
     + '<div class="notice">歌單以 2026/8 首爾、台北場為準，東京巨蛋可能有調整，例如加日文歌。</div>'
     + '</div>'
     + '<div class="legend"><span class="chip sync">● 同步</span>跟著影片自動跳字　<span class="chip man">手動</span>自己點下一句　<span class="chip none">無官方應援</span>還沒有官方應援法</div>'
-    + '<div class="legend"><span class="chip call">應援</span>粉絲自己喊　<span class="chip sing">跟唱</span>和成員一起唱　<span class="chip cheer">歡呼</span>尖叫就好</div>'
+    + '<div class="legend"><span class="chip call">應援</span>粉絲自己喊　<span class="chip sing">跟唱</span>和成員一起唱　<span class="chip cheer">歡呼</span>尖叫就好　'+floatBadge()+'花車繞場的歌</div>'
     + '<div class="sect">巡演歌單 <small>SYNK : COMPLæXITY</small></div>'
     + '<div class="list">';
   SONGS.filter(function(s){return s.section==="main";}).forEach(function(s){ h += songButton(s); });
@@ -252,6 +259,7 @@ function renderSong(key){
     h += '</div>';
   }
   h += '<div class="meta" id="meta"></div>'
+    + (song.float ? '<div class="floatbar">'+floatBadge()+'<span class="floatnote">'+esc(song.float)+'</span></div>' : '')
     + '<div class="stage" id="stage">'
     + '<div class="top"><span><span id="chip"></span><span class="say">喊！</span></span><span class="prog" id="prog"></span></div>'
     + '<div class="cue" id="cue"></div><div class="now" id="now"></div>'
