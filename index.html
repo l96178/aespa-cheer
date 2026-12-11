@@ -33,7 +33,20 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .count{display:inline-flex;gap:8px;align-items:center;margin-top:14px;padding:8px 14px;border-radius:999px;
   border:1px solid var(--line);background:rgba(22,19,48,.7);font-size:14px;color:var(--mut)}
 .count b{color:var(--tx);font-size:16px}
-.legend{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px;font-size:13px;color:var(--mut)}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;margin:16px 0 6px;font-size:13px;color:var(--mut)}
+.lg{display:grid;grid-template-columns:68px minmax(0,1fr);align-items:center;gap:5px;min-width:0}
+.legend .chip{width:68px;justify-content:center;padding:4px 2px;white-space:nowrap;text-align:center;gap:3px}
+.legend .lg>span:last-child{font-size:12px}
+.lg>span:last-child{text-align:left;line-height:1.35}
+.legend .lg>span:last-child{white-space:nowrap}
+@media (min-width:600px){.legend{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 14px}
+  .lg{grid-template-columns:76px minmax(0,1fr);gap:8px}
+  .legend .chip{width:76px;gap:6px}
+  .legend .lg>span:last-child{font-size:13px}}
+@media (max-width:379px){.legend{grid-template-columns:minmax(0,1fr)}
+  .lg{grid-template-columns:76px minmax(0,1fr);gap:8px}
+  .legend .chip{width:76px;gap:6px}
+  .legend .lg>span:last-child{font-size:13px}}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.3px}
 .chip.call{background:rgba(255,111,200,.16);color:var(--call)}
 .chip.sing{background:rgba(155,140,255,.18);color:#c3b9ff}
@@ -186,7 +199,8 @@ function songButton(s){
     : s.noOfficial ? '<span class="chip none">無官方應援</span>'
     : '<span class="chip man">手動</span>';
   right = '<span class="r">'+right+(s.float? floatBadge():'')+'</span>';
-  return '<button class="song'+(sync?' synced':'')+'" data-k="'+s.key+'">'
+  var hasChant = !s.noOfficial && s.events.length>0;
+  return '<button class="song'+(hasChant?' synced':'')+'" data-k="'+s.key+'">'
     + '<span class="n">'+(s.setNo || "–")+'</span>'
     + '<span class="t"><b>'+esc(s.title)+'</b>'+(s.unit?'<span><span class="unit" style="margin-left:0">'+esc(s.unit)+'</span></span>':'')+(s.section==="other"?'<span>不在巡演歌單</span>':'')+(s.float?'<span class="floatnote">'+esc(s.float)+'</span>':'')+'</span>' 
     + right + '</button>';
@@ -201,8 +215,15 @@ function renderHome(){
     + (d>0 ? '<div class="count">距離開演還有 <b>'+d+'</b> 天</div>' : '')
     + '<div class="notice">歌單以 2026/8 首爾、台北場為準，東京巨蛋可能有調整，例如加日文歌。</div>'
     + '</div>'
-    + '<div class="legend"><span class="chip sync">● 同步</span>跟著影片自動跳字　<span class="chip man">手動</span>自己點下一句　<span class="chip none">無官方應援</span>還沒有官方應援法</div>'
-    + '<div class="legend"><span class="chip call">應援</span>粉絲自己喊　<span class="chip sing">跟唱</span>和成員一起唱　<span class="chip cheer">歡呼</span>尖叫就好　'+floatBadge()+'花車繞場的歌</div>'
+    + '<div class="legend">'
+    + '<div class="lg"><span class="chip sync">● 同步</span><span>跟著影片自動跳字</span></div>'
+    + '<div class="lg"><span class="chip man">手動</span><span>自己點下一句</span></div>'
+    + '<div class="lg"><span class="chip none">無官方應援</span><span>還沒有官方應援法</span></div>'
+    + '<div class="lg"><span class="chip call">應援</span><span>粉絲自己喊</span></div>'
+    + '<div class="lg"><span class="chip sing">跟唱</span><span>和成員一起唱</span></div>'
+    + '<div class="lg"><span class="chip cheer">歡呼</span><span>尖叫就好</span></div>'
+    + '<div class="lg">'+floatBadge()+'<span>花車繞場的歌</span></div>'
+    + '</div>' 
     + '<div class="sect">巡演歌單 <small>SYNK : COMPLæXITY</small></div>'
     + '<div class="list">';
   SONGS.filter(function(s){return s.section==="main";}).forEach(function(s){ h += songButton(s); });
