@@ -242,7 +242,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 </head>
 <body>
 <div id="app"></div>
-<script src="songs.js?v=202612111243"></script>
+<script src="songs.js?v=202612111253"></script>
 <script>
 (function(){
 "use strict";
@@ -311,7 +311,7 @@ function renderHome(){
     + '<div class="list" style="padding-top:4px"><div class="note" style="margin:4px 6px 6px">Dirty Work 只以舞者橋段（Dancers interlude）出現在現場。</div>';
   others.forEach(function(s){ h += songButton(s); });
   h += '</div></details>'
-    + '<div class="foot">應援內容整理自 <a href="'+window.AESPA_SOURCE.namu+'" target="_blank" rel="noopener">나무위키「aespa/응원법」</a>（CC BY-NC-SA 2.0 KR），中文諧音與拼音只是念法參考。影片皆為 aespa／SMTOWN 官方 YouTube 嵌入播放。官方公告只允許喊指定的部分，沒列出的字不要自己加；巨蛋內禁止錄音錄影。</div></div>';
+    + '<div class="foot">應援內容整理自 <a href="'+window.AESPA_SOURCE.namu+'" target="_blank" rel="noopener">나무위키「aespa/응원법」</a>（CC BY-NC-SA 2.0 KR），中文空耳與拼音只是念法參考。影片皆為 aespa／SMTOWN 官方 YouTube 嵌入播放。官方公告只允許喊指定的部分，沒列出的字不要自己加；巨蛋內禁止錄音錄影。</div></div>';
   app.innerHTML = h;
   app.querySelectorAll(".song").forEach(function(b){ b.onclick = function(){ location.hash = "#/" + b.getAttribute("data-k"); }; });
   var det = app.querySelector("details.other");
@@ -378,7 +378,7 @@ function renderSong(key){
     + '<div class="nav" id="nav"><button id="prev">上一句</button><button class="primary" id="fwd">下一句</button></div>'
     + '<div class="panel">'
     + '<div class="row"><div class="l">顯示羅馬拼音</div><button class="tg'+(prefs.roma?' on':'')+'" data-p="roma" aria-label="顯示羅馬拼音"></button></div>'
-    + '<div class="row"><div class="l">顯示中文諧音</div><button class="tg'+(prefs.zh?' on':'')+'" data-p="zh" aria-label="顯示中文諧音"></button></div>'
+    + '<div class="row"><div class="l">顯示中文空耳</div><button class="tg'+(prefs.zh?' on':'')+'" data-p="zh" aria-label="顯示中文空耳"></button></div>'
     + '<div class="row"><div class="l">只看粉絲喊<small>隱藏「一起唱」，只留粉絲自己喊的字</small></div><button class="tg'+(prefs.onlyCall?' on':'')+'" data-p="onlyCall" aria-label="只看應援"></button></div>'
     + '<div class="row" id="nudgeRow"><div class="l">時間微調<small>字幕太晚出現就按 ＋，太早就按 −</small></div><div class="nudge"><button id="nm">−0.5</button><output id="nv"></output><button id="np">＋0.5</button></div></div>'
     + '</div>'
@@ -388,7 +388,7 @@ function renderSong(key){
     + (song.missing ? '<div class="warn">'+esc(song.missing)+'</div>' : '')
     + '<div class="all"><h3>整首應援（點一下跳到那一句）</h3><ol id="all"></ol></div>'
     + '<div class="score-box" id="score"></div>'
-    + '<div class="foot">來源：<a href="'+window.AESPA_SOURCE.namu+'" target="_blank" rel="noopener">나무위키「aespa/응원법」</a>。諧音與拼音只供參考，節奏準比發音準重要。</div>'
+    + '<div class="foot">來源：<a href="'+window.AESPA_SOURCE.namu+'" target="_blank" rel="noopener">나무위키「aespa/응원법」</a>。空耳與拼音只供參考，節奏準比發音準重要。</div>'
     + '</div>';
   app.innerHTML = h;
   window.scrollTo(0,0);
@@ -491,6 +491,18 @@ function buildScore(){
   });
   cur.bi = 0;
 }
+function romaKey(t){ return String(t||"").toLowerCase().replace(/[^\p{L}\p{N}]/gu,""); }
+// 拼音只在應援字含韓文（或日文假名）時才顯示；中文字、全形括號與（歡呼）等註記先忽略；
+// 若拼音和應援字的拉丁字母部分（正規化後）相同就不顯示
+function showRoma(b){
+  if (!b.roma) return false;
+  var t = String(b.text||"")
+    .replace(/[（(［\[【]\s*(歡呼|歡呼聲|尖叫)\s*[）)］\]】]/g, " ")
+    .replace(/[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF]/g, " ");
+  if (!/[\uAC00-\uD7A3\u1100-\u11FF\u3130-\u318F\u3040-\u30FF]/.test(t)) return false;
+  var latin = romaKey(t.replace(/[^A-Za-z0-9]/g, ""));
+  return romaKey(b.roma) !== latin;
+}
 function scoreEl(){ return document.getElementById("score"); }
 function renderScore(){
   var box = scoreEl(); if (!box) return;
@@ -507,7 +519,7 @@ function renderScore(){
     h += '<li class="sb '+cls+'" data-b="'+i+'"><button type="button" data-b="'+i+'">'
       + '<span class="scue">'+esc(b.cue)+(s && b.t!=null ? '<small>'+fmt(b.t)+'</small>' : '')+'</span>'
       + '<span class="stext">'+esc(b.text)+'</span>'
-      + (b.roma ? '<span class="sroma'+(prefs.roma?'':' hidden')+'">'+esc(b.roma)+'</span>' : '')
+      + (showRoma(b) ? '<span class="sroma'+(prefs.roma?'':' hidden')+'">'+esc(b.roma)+'</span>' : '')
       + (b.zh ? '<span class="szh'+(prefs.zh?'':' hidden')+'">'+esc(b.zh)+'</span>' : '')
       + '<span class="stags"><span class="stag ty">'+TYPE[b.type]+'</span>'+(b.rep?'<span class="stag rp">🔁 再一次</span>':'')+'</span>'
       + '</button></li>';
@@ -640,7 +652,7 @@ function setLine(e, state){
   chip.innerHTML = '<span class="chip '+e.type+'">'+TYPE[e.type]+'</span>';
   roma.textContent = prefs.roma ? (e.roma || "") : "";
   roma.classList.toggle("hidden", !prefs.roma || !e.roma);
-  zh.innerHTML = prefs.zh && e.zh ? '<small>中文諧音</small>'+esc(e.zh) : "";
+  zh.innerHTML = prefs.zh && e.zh ? '<small>中文空耳</small>'+esc(e.zh) : "";
   zh.classList.toggle("hidden", !prefs.zh || !e.zh);
 }
 function setNext(e){
