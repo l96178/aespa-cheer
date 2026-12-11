@@ -97,10 +97,10 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .video{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;margin-top:12px;border:1px solid var(--line)}
 .video iframe,.video #yt{position:absolute;inset:0;width:100%;height:100%}
 .wrap.songpage{max-width:932px}
-.songnav{display:grid;grid-template-columns:1fr;gap:10px;margin:22px 0 4px}
+.songnav{display:grid;grid-template-columns:1fr;gap:10px;margin:22px 0 4px;align-items:stretch}
 .songnav.two{grid-template-columns:1fr 1fr}
-.songnav a{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:60px;padding:10px 16px;border-radius:16px;background:var(--bg2);border:1px solid var(--line);text-decoration:none;color:inherit;min-width:0}
-.songnav a.next{text-align:right;align-items:flex-end;background:var(--holo);color:#120f24;border:0}
+.songnav a{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:60px;height:100%;box-sizing:border-box;padding:10px 16px;border-radius:16px;background:var(--bg2);border:1px solid var(--line);text-decoration:none;color:inherit;min-width:0;align-self:stretch}
+.songnav a.next{text-align:right;align-items:flex-end;background:var(--holo);color:#120f24;border:1px solid transparent;margin:0;padding:10px 16px}
 .songnav a small{font-size:12px;opacity:.8;font-weight:700}
 .songnav a b{font-size:17px;font-weight:800;line-height:1.25;overflow-wrap:anywhere}
 .songnav a:active{transform:scale(.98)}
@@ -250,7 +250,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 </head>
 <body>
 <div id="app"></div>
-<script src="songs.js?v=202612111308"></script>
+<script src="songs.js?v=202612111316"></script>
 <script>
 (function(){
 "use strict";
