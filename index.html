@@ -227,7 +227,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .songpage.score .nav button{min-height:56px}
 @media (max-width:700px){
   .songpage.score .stick{display:block;position:sticky;top:calc(env(safe-area-inset-top,0px) + 60px);z-index:4;background:var(--bg);padding-bottom:6px;margin:0 -16px;padding-left:16px;padding-right:16px;border-bottom:1px solid rgba(42,38,80,.6)}
-  .songpage.score .stick .video{width:min(100%, 21vh * 16 / 9);margin-left:auto;margin-right:auto;margin-top:6px;border-radius:12px}
+  .songpage.score .stick{padding-left:8px;padding-right:8px}
+  .songpage.score .stick .video{width:100%;margin-top:4px;border-radius:10px}
   .songpage.score .pnote:empty{display:none}
   .songpage.score #pctl{margin-top:6px;padding:6px 8px}
   .songpage.score .pbtns button{min-height:44px}
@@ -241,7 +242,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 </head>
 <body>
 <div id="app"></div>
-<script src="songs.js?v=202612111118"></script>
+<script src="songs.js?v=202612111243"></script>
 <script>
 (function(){
 "use strict";
